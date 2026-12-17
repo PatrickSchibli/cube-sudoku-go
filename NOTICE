@@ -1,0 +1,12 @@
+Cube Sudoku Benchmark for Go
+Copyright 2026 Patrick Schibli
+
+The Go code, tests, examples and documentation are licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+The files in data/ are reproduced without modification from:
+Patrick Schibli / Dream Factory (2026). Cube Sudoku Benchmark, version 1.0.0.
+https://www.dream-factory.app/cubesudoku/en/datasets
+https://doi.org/10.5281/zenodo.24342566
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/

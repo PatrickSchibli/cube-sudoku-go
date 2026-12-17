@@ -1,0 +1,79 @@
+{
+  "name": "Cube Sudoku Benchmark",
+  "version": "1.0.0",
+  "url": "https://www.dream-factory.app/cubesudoku/en/datasets",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Patrick Schibli / Dream Factory (2026). Cube Sudoku Benchmark, version 1.0.0. https://www.dream-factory.app/cubesudoku/en/datasets",
+  "prepared_on": "2026-11-18",
+  "schema_version": 1,
+  "total_puzzles": 5000,
+  "unique_solution_groups": 5000,
+  "per_app_difficulty": {
+    "easy": 1000,
+    "medium": 1000,
+    "hard": 1000,
+    "expert": 1000,
+    "master": 1000
+  },
+  "per_split_per_app_difficulty": {
+    "train": 800,
+    "validation": 100,
+    "test": 100
+  },
+  "split_method": {
+    "hash_prefix": "cube-sudoku-benchmark:v1.0.0:",
+    "canonical_group": "SHA-256 of the smallest digit-normalized solution across 48 cube symmetries",
+    "strategy": "Sort groups by SHA-256 of prefix plus group hash within each app tier, then partition 800/100/100"
+  },
+  "engine_rating_counts": {
+    "easy": {
+      "hidden_single": 7,
+      "naked_single": 993
+    },
+    "medium": {
+      "hidden_single": 996,
+      "naked_subset": 4
+    },
+    "hard": {
+      "hidden_single": 2,
+      "naked_subset": 81,
+      "pointing_subset": 917
+    },
+    "expert": {
+      "hidden_subset": 252,
+      "x_wing": 748
+    },
+    "master": {
+      "jellyfish": 3,
+      "swordfish": 34,
+      "x_wing": 216,
+      "xy_wing": 747
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "rows": 4000,
+      "bytes": 3661893,
+      "sha256": "8c7a5e7c8ea42da2e54a89332cb11fcd2cc518a4da0269707a74d39c5b6a93ce"
+    },
+    "validation.jsonl": {
+      "rows": 500,
+      "bytes": 457743,
+      "sha256": "f92bd2d81fc04a903e3d934ad475e72b1928836576b880209de83af45ce2b7f0"
+    },
+    "test.jsonl": {
+      "rows": 500,
+      "bytes": 457739,
+      "sha256": "8931642583a3003c3e8ca94952cdf049963d97c476477545d5c6ba89db371f8c"
+    },
+    "topology.json": {
+      "bytes": 10379,
+      "sha256": "e4b4e1f88a76728a956f774927a0e9795f47cd2d60b4e9f742ada32f9f9ee640"
+    }
+  },
+  "validation": {
+    "unique_solution_check": "Z3 Boolean cardinality model with the supplied solution excluded",
+    "independently_verified_puzzles": 5000,
+    "z3_version": "4.15.4"
+  }
+}
